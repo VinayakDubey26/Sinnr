@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-gothic: "Cinzel", serif;
+  --font-mono: "Space Mono", monospace;
+  --color-sinnr-black: #0a0a0a;
+  --color-sinnr-grey: #1a1a1a;
+  --color-sinnr-border: #2a2a2a;
+  --color-sinnr-muted: #666666;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-sinnr-black);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sinnr-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sinnr-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sinnr-muted);
+}
+
+/* ─── Respect prefers-reduced-motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title::before,
+  .hero-title::after {
+    display: none !important;
+  }
+  .hero-title {
+    animation: none !important;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Hero glitch — CSS ::before / ::after
+   Animates only transform (translate3d) and opacity
+   ────────────────────────────────────────────── */
+
+.hero-title {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-title::before,
+.hero-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* ::before — shifts LEFT/RIGHT, white color */
+.hero-title::before {
+  color: #ffffff;
+  text-shadow: -1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ::after — shifts OPPOSITE, grey color */
+.hero-title::after {
+  color: #cccccc;
+  text-shadow: 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Load glitch (triggered by .glitch-on-load class) ─── */
+.hero-title.glitch-on-load::before {
+  animation: glitch-before 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1;
+}
+.hero-title.glitch-on-load::after {
+  animation: glitch-after 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 10ms 1;
+}
+.hero-title.glitch-on-load {
+  animation: glitch-base 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1;
+}
+
+/* ─── Hover glitch (triggers on mouse hover) ─── */
+.hero-title:hover::before {
+  animation: glitch-before 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1;
+}
+.hero-title:hover::after {
+  animation: glitch-after 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 10ms 1;
+}
+.hero-title:hover {
+  animation: glitch-base 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1;
+}
+
+/* Glitch for base title */
+@keyframes glitch-base {
+  0%   { transform: translate3d(0, 0, 0); }
+  10%  { transform: translate3d(-1px, 0.5px, 0); }
+  20%  { transform: translate3d(2px, -1px, 0); }
+  30%  { transform: translate3d(-1.5px, 0.5px, 0); }
+  40%  { transform: translate3d(1px, 1px, 0); }
+  50%  { transform: translate3d(-0.5px, -1px, 0); }
+  60%  { transform: translate3d(1.5px, 0.5px, 0); }
+  70%  { transform: translate3d(-1px, -0.5px, 0); }
+  80%  { transform: translate3d(2px, 1px, 0); }
+  90%  { transform: translate3d(-1px, 0.5px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* ::before (Shifts left/right by 3-6px, uses clip-path slices, opacity flickers) */
+@keyframes glitch-before {
+  0% {
+    clip-path: inset(10% 0 50% 0);
+    transform: translate3d(-5px, 0, 0);
+    opacity: 0.8;
+  }
+  10% {
+    clip-path: inset(55% 0 20% 0);
+    transform: translate3d(4px, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    clip-path: inset(5% 0 85% 0);
+    transform: translate3d(-6px, 0, 0);
+    opacity: 0.7;
+  }
+  30% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  40% {
+    clip-path: inset(40% 0 35% 0);
+    transform: translate3d(5px, 0, 0);
+    opacity: 0.8;
+  }
+  50% {
+    clip-path: inset(15% 0 75% 0);
+    transform: translate3d(-4px, 0, 0);
+    opacity: 0.3;
+  }
+  60% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  70% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate3d(6px, 0, 0);
+    opacity: 0.8;
+  }
+  80% {
+    clip-path: inset(80% 0 12% 0);
+    transform: translate3d(-5px, 0, 0);
+    opacity: 0;
+  }
+  90% {
+    clip-path: inset(30% 0 55% 0);
+    transform: translate3d(3px, 0, 0);
+    opacity: 0.6;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* ::after (Shifts opposite to ::before by 3-6px, uses clip-path slices, opacity flickers) */
+@keyframes glitch-after {
+  0% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate3d(5px, 0, 0);
+    opacity: 0.75;
+  }
+  10% {
+    clip-path: inset(25% 0 65% 0);
+    transform: translate3d(-4px, 0, 0);
+    opacity: 0.2;
+  }
+  20% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate3d(6px, 0, 0);
+    opacity: 0.8;
+  }
+  30% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  48% {
+    clip-path: inset(15% 0 70% 0);
+    transform: translate3d(-5px, 0, 0);
+    opacity: 0.65;
+  }
+  60% {
+    clip-path: inset(50% 0 30% 0);
+    transform: translate3d(4px, 0, 0);
+    opacity: 0;
+  }
+  72% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  84% {
+    clip-path: inset(80% 0 10% 0);
+    transform: translate3d(4px, 0, 0);
+    opacity: 0.75;
+  }
+  96% {
+    clip-path: inset(25% 0 60% 0);
+    transform: translate3d(-6px, 0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
