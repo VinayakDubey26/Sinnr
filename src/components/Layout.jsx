@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import Navbar from './Navbar'
+import EditorialNav from './EditorialNav'
 import Footer from './Footer'
 import PageTransition from './PageTransition'
 
@@ -9,8 +9,8 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-black text-white">
-      <Navbar />
-      <main className="flex-1 pt-[65px]">
+      <EditorialNav />
+      <main className="flex-1">
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>
             <Outlet />

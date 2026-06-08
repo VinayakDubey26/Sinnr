@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-const logo = '/logo/sinnr-logo.png'
+import logo from '../assets/logo.svg'
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -38,7 +38,7 @@ export default function Navbar() {
     <header className="fixed top-0 right-0 left-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link to="/" className="relative z-10 shrink-0" onClick={closeMenu}>
-          <img src={logo} alt="SINNR" className="h-8 w-auto md:h-9" />
+          <img src={logo} alt="SINNR" className="h-12 w-auto md:h-[54px]" />
         </Link>
 
         <ul className="hidden items-center gap-10 md:flex">

@@ -1,3 +1,8 @@
+import tankTop from '../assets/tank-top.jpg'
+import tankTopEditorial from '../assets/tank-top2.PNG'
+import flameCap from '../assets/caps.PNG'
+import tripleCap from '../assets/caps-2.PNG'
+
 /**
  * Product catalog — structured for future headless Shopify integration.
  * Fields mirror common Shopify Storefront API product shape.
@@ -7,111 +12,91 @@ export const DROP_STATUS = 'coming_soon'
 
 export const products = [
   {
-    id: 'gid://shopify/Product/1001',
-    title: 'SINNR Oversized Tee',
-    slug: 'sinnr-oversized-tee',
-    handle: 'sinnr-oversized-tee',
+    id: 'gid://shopify/Product/2001',
+    title: 'SINNR Tank Top',
+    slug: 'sinnr-tank-top',
+    handle: 'sinnr-tank-top',
     price: null,
     compareAtPrice: null,
     currency: 'USD',
     images: [
       {
-        id: 'gid://shopify/ProductImage/1001',
-        url: null,
-        alt: 'SINNR Oversized Tee — front view',
+        id: 'gid://shopify/ProductImage/2001',
+        url: tankTop,
+        alt: 'SINNR Tank Top — front view',
       },
     ],
     description:
-      'Heavyweight oversized tee built for the underground. Drop-shoulder cut, raw edge finish, SINNR branding on chest. Unisex. Limited to Drop 001.',
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+      'A sculpted utility tank built for stage-ready energy and everyday motion. Lightweight, tonal finish, and a silhouette made to layer or wear solo.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     status: 'coming_soon',
-    details: [
-      'Oversized fit',
-      'Heavyweight fabric',
-      'Limited drop',
-      'Unisex',
-    ],
+    details: ['Breathable cut', 'Premium knit', 'Drop 001 exclusive', 'Unisex'],
     category: 'tops',
   },
   {
-    id: 'gid://shopify/Product/1002',
-    title: 'SINNR Hoodie',
-    slug: 'sinnr-hoodie',
-    handle: 'sinnr-hoodie',
+    id: 'gid://shopify/Product/2002',
+    title: 'SINNR Tank Top / Editorial',
+    slug: 'sinnr-tank-top-editorial',
+    handle: 'sinnr-tank-top-editorial',
     price: null,
     compareAtPrice: null,
     currency: 'USD',
     images: [
       {
-        id: 'gid://shopify/ProductImage/1002',
-        url: null,
-        alt: 'SINNR Hoodie — front view',
+        id: 'gid://shopify/ProductImage/2002',
+        url: tankTopEditorial,
+        alt: 'SINNR Tank Top Editorial — campaign view',
       },
     ],
     description:
-      'Premium heavyweight hoodie with kangaroo pocket and metal-tipped drawstrings. Embroidered SINNR mark. Built for cold warehouses and late sets.',
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+      'A statement tank for the drop editorial set. Premium cut, raw edge detail, and a monochrome silhouette built for the campaign.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     status: 'coming_soon',
-    details: [
-      'Oversized fit',
-      'Heavyweight fabric',
-      'Limited drop',
-      'Unisex',
-    ],
+    details: ['Editorial styling', 'Rich matte fabric', 'Limited drop', 'Layer-ready'],
     category: 'tops',
   },
   {
-    id: 'gid://shopify/Product/1003',
-    title: 'SINNR Cargo Pants',
-    slug: 'sinnr-cargo-pants',
-    handle: 'sinnr-cargo-pants',
+    id: 'gid://shopify/Product/2003',
+    title: 'SINNR Flame Cap',
+    slug: 'sinnr-flame-cap',
+    handle: 'sinnr-flame-cap',
     price: null,
     compareAtPrice: null,
     currency: 'USD',
     images: [
       {
-        id: 'gid://shopify/ProductImage/1003',
-        url: null,
-        alt: 'SINNR Cargo Pants — front view',
+        id: 'gid://shopify/ProductImage/2003',
+        url: flameCap,
+        alt: 'SINNR Flame Cap — profile view',
       },
     ],
     description:
-      'Technical cargo pants with reinforced panels and utility pockets. Tapered leg, adjustable cuffs. Minimal branding. Drop 001 exclusive.',
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    status: 'coming_soon',
-    details: [
-      'Oversized fit',
-      'Heavyweight fabric',
-      'Limited drop',
-      'Unisex',
-    ],
-    category: 'bottoms',
-  },
-  {
-    id: 'gid://shopify/Product/1004',
-    title: 'SINNR Cap',
-    slug: 'sinnr-cap',
-    handle: 'sinnr-cap',
-    price: null,
-    compareAtPrice: null,
-    currency: 'USD',
-    images: [
-      {
-        id: 'gid://shopify/ProductImage/1004',
-        url: null,
-        alt: 'SINNR Cap — front view',
-      },
-    ],
-    description:
-      'Structured 6-panel cap with embroidered SINNR logo. Adjustable strap. Low profile, high attitude.',
+      'Structured low-profile cap with subtle flame embroidery and adjustable fit. A drop staple with an edge for the immediate release.',
     sizes: ['One Size'],
     status: 'coming_soon',
-    details: [
-      'Structured fit',
-      'Heavyweight fabric',
-      'Limited drop',
-      'Unisex',
+    details: ['Structured 6-panel', 'Embroidered detail', 'Adjustable strap', 'Drop 001 exclusive'],
+    category: 'accessories',
+  },
+  {
+    id: 'gid://shopify/Product/2004',
+    title: 'SINNR Triple Cap',
+    slug: 'sinnr-triple-cap',
+    handle: 'sinnr-triple-cap',
+    price: null,
+    compareAtPrice: null,
+    currency: 'USD',
+    images: [
+      {
+        id: 'gid://shopify/ProductImage/2004',
+        url: tripleCap,
+        alt: 'SINNR Triple Cap — product detail',
+      },
     ],
+    description:
+      'Three-stripe inspired cap with a premium finish and tonal branding. Clean, bold, and built to drop with the first SINNR release.',
+    sizes: ['One Size'],
+    status: 'coming_soon',
+    details: ['Premium canvas', 'Tonal branding', 'Adjustable fit', 'Limited edition'],
     category: 'accessories',
   },
 ]
