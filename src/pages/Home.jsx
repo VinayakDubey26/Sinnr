@@ -22,7 +22,7 @@ function HeroVisual() {
       <img
         src={mobileHero}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-top md:hidden"
+        className="absolute left-0 bottom-0 w-full h-auto object-contain object-bottom md:hidden"
         style={{ opacity: 1 }}
         draggable={false}
       />
